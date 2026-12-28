@@ -8,8 +8,9 @@ Semester project: classify breast MRI images into four ACR categories
 ## Plan
 
 - [x] Project setup
-- [ ] Dataset exploration
-- [ ] Preprocessing and patient-level split
+- [x] Dataset exploration
+- [x] Patient-level split
+- [ ] Preprocessing
 - [ ] CNN trained from scratch
 - [ ] Transfer learning
 - [ ] Optimization experiment
@@ -67,4 +68,16 @@ To look at example images, save a figure in `outputs/`, which Git ignores:
 
 ```powershell
 python -m src.data.samples D:/breast-mri-data
+```
+
+## Patient-level split
+
+The dataset has only 35 patients, so the models are evaluated with 5-fold cross-validation.
+In each round, one fold is used for the test, one for validation and three for training.
+All the images of a patient stay in the same fold.
+
+The folds are saved in `configs/folds.json`. To create them again:
+
+```powershell
+python -m src.data.split D:/breast-mri-data
 ```
