@@ -1,0 +1,43 @@
+# Medical data: never commit (this repository is public)
+/data/
+*.dcm
+*.dicom
+*.nii
+*.nii.gz
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.tif
+*.tiff
+*.npy
+*.npz
+*.h5
+*.zip
+*.rar
+*.7z
+
+# Tables can contain patient information
+*.csv
+*.xls
+*.xlsx
+
+# Trained models and experiment runs
+*.pt
+*.pth
+*.ckpt
+mlruns/
+mlflow.db
+outputs/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local settings
+.env
+.vscode/
+.idea/
