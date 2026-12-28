@@ -1,0 +1,7 @@
+# The application stays on this computer: medical images must not leave it
+[server]
+address = "localhost"
+maxUploadSize = 10
+
+[browser]
+gatherUsageStats = false

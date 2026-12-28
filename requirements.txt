@@ -11,6 +11,9 @@ seaborn==0.13.2
 scikit-learn==1.10.0
 pillow==13.0.0
 
+# Demo application
+streamlit==1.69.0
+
 # Notebooks and tests
 ipykernel==7.4.0
 pytest==9.2.0

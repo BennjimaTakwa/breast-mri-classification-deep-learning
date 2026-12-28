@@ -102,3 +102,24 @@ python -m src.training.train configs/cnn.json D:/breast-mri-data --round 1
 
 The settings are in `configs/`, the scores are saved in `results/` and the trained models in
 `outputs/`, which Git ignores. Only the training and validation patients are used at this stage.
+
+## Evaluation rules
+
+These rules were written before looking at any test result.
+
+1. Every choice (network, settings, number of epochs) uses the validation patients only.
+2. The final model is the one with the best average validation macro-F1 per image over the five
+   rounds.
+3. The test patients are used once, for the three approaches, after all the choices are made:
+   `python -m src.evaluation.evaluate cnn D:/breast-mri-data`.
+4. Results are given per image and per breast, with a 95% interval obtained by drawing the
+   patients again.
+
+## Demo application
+
+```powershell
+streamlit run app/streamlit_app.py
+```
+
+The application shows the predicted category, the score of each category and a Grad-CAM heatmap.
+It uses the trained model chosen in `configs/app.json` and only runs on the local computer.
