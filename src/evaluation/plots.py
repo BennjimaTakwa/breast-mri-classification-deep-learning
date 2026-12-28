@@ -49,3 +49,23 @@ def plot_confusion_matrices(metrics_by_title: dict[str, dict]) -> plt.Figure:
         axis.spines[:].set_visible(False)
     figure.tight_layout()
     return figure
+
+
+def plot_curves_of_all_rounds(results: list[dict]) -> plt.Figure:
+    """Training and validation macro-F1 of each round, on the same scale."""
+    figure, axes = plt.subplots(1, len(results), figsize=(2.5 * len(results), 3), sharey=True)
+    for axis, result in zip(np.atleast_1d(axes), results):
+        epochs = [row["epoch"] for row in result["history"]]
+        for name, label, color in [("train", "Training", BLUE), ("val", "Validation", ORANGE)]:
+            values = [row[f"{name}_macro_f1"] for row in result["history"]]
+            axis.plot(epochs, values, color=color, linewidth=2, label=label)
+        axis.axvline(result["best_epoch"], color=GRAY, linewidth=1.5, linestyle=(0, (6, 4)))
+        axis.set_title(f"Round {result['round']}")
+        axis.set_xlabel("Epoch")
+        axis.xaxis.get_major_locator().set_params(integer=True)
+        axis.set_ylim(0, 1)
+    np.atleast_1d(axes)[0].set_ylabel("Macro-F1")
+    handles, labels = np.atleast_1d(axes)[0].get_legend_handles_labels()
+    figure.legend(handles, labels, loc="upper center", ncols=2, frameon=False)
+    figure.tight_layout(rect=(0, 0, 1, 0.92))
+    return figure
