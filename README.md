@@ -10,7 +10,7 @@ Semester project: classify breast MRI images into four ACR categories
 - [x] Project setup
 - [x] Dataset exploration
 - [x] Patient-level split
-- [ ] Preprocessing
+- [x] Preprocessing
 - [ ] CNN trained from scratch
 - [ ] Transfer learning
 - [ ] Optimization experiment
@@ -64,7 +64,8 @@ python -m src.data.index D:/breast-mri-data
 ```
 
 The exploration is in `notebooks/01_exploration.ipynb`. It only contains counts and charts.
-To look at example images, save a figure in `outputs/`, which Git ignores:
+To look at example images before and after preprocessing, save two figures in `outputs/`,
+which Git ignores:
 
 ```powershell
 python -m src.data.samples D:/breast-mri-data
@@ -81,3 +82,10 @@ The folds are saved in `configs/folds.json`. To create them again:
 ```powershell
 python -m src.data.split D:/breast-mri-data
 ```
+
+## Preprocessing
+
+1. Add black borders to make the image square, so the breast is not stretched.
+2. Resize to 224 x 224 pixels.
+3. Training images only: random flip, small rotation, shift, zoom and brightness change.
+4. Normalize with the mean and standard deviation of the training images.
