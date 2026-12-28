@@ -89,3 +89,14 @@ python -m src.data.split D:/breast-mri-data
 2. Resize to 224 x 224 pixels.
 3. Training images only: random flip, small rotation, shift, zoom and brightness change.
 4. Normalize with the mean and standard deviation of the training images.
+
+## Training
+
+Train the CNN on one round, from 1 to 5:
+
+```powershell
+python -m src.training.train configs/cnn.json D:/breast-mri-data --round 1
+```
+
+The settings are in `configs/`, the scores are saved in `results/` and the trained models in
+`outputs/`, which Git ignores. Only the training and validation patients are used at this stage.
