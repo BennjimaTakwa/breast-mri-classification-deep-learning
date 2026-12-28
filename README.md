@@ -19,6 +19,8 @@ Semester project: classify breast MRI images into four ACR categories
 - [ ] Demo application
 - [ ] Report
 
+The scientific context is described in the [literature review](docs/literature_review.md).
+
 ## Setup
 
 Requires Python 3.13. The pinned PyTorch build uses CUDA 12.6, so an NVIDIA GPU
