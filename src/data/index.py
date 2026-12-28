@@ -1,6 +1,7 @@
 """List the dataset images and read the information stored in their filenames.
 
-Filename format: ACR{category}_{patient}_W{phase}_{image}.jpg
+Filename format: ACR{category}_{patient}{side}_W{phase}_{image}.jpg
+The side (d or g) is only written when both breasts have the same category.
 
 Usage: python -m src.data.index D:/breast-mri-data
 """
@@ -11,8 +12,12 @@ from pathlib import Path
 
 import pandas as pd
 
-FILENAME = re.compile(r"ACR([2-5])_(\d+)_W([0-7])_(\d+)\.jpe?g", re.IGNORECASE)
-COLUMNS = ["path", "acr", "patient_id", "phase", "image_index"]
+FILENAME = re.compile(r"(ACR([2-5])_(\d+)[dg]?)_W([0-7])_(\d+)\.jpe?g", re.IGNORECASE)
+COLUMNS = ["path", "acr", "patient_id", "breast_id", "phase", "image_index"]
+
+# Patient 72 is the second breast of patient 7: the two halves of the original
+# images match along the cut. Keeping both numbers would leak data.
+SAME_PATIENT = {72: 7}
 
 
 def parse_filename(name: str) -> dict | None:
@@ -22,10 +27,11 @@ def parse_filename(name: str) -> dict | None:
         return None
 
     # Integers, so that "072" and "72" are treated as the same patient
-    acr, patient_id, phase, image_index = map(int, match.groups())
+    acr, patient_id, phase, image_index = map(int, match.group(2, 3, 4, 5))
     return {
         "acr": acr,
-        "patient_id": patient_id,
+        "patient_id": SAME_PATIENT.get(patient_id, patient_id),
+        "breast_id": match.group(1),
         "phase": phase,
         "image_index": image_index,
     }
@@ -58,12 +64,15 @@ def main() -> None:
     index, unrecognized = build_index(sys.argv[1])
     print(f"Images              {len(index)}")
     print(f"Patients            {index['patient_id'].nunique()}")
+    print(f"Breasts             {index['breast_id'].nunique()}")
     print(f"Unrecognized files  {len(unrecognized)}")
     for name in unrecognized[:5]:
         print(f"  {name}")
 
     per_class = index.groupby("acr").agg(
-        images=("path", "size"), patients=("patient_id", "nunique")
+        images=("path", "size"),
+        breasts=("breast_id", "nunique"),
+        patients=("patient_id", "nunique"),
     )
     print(f"\n{per_class}")
 

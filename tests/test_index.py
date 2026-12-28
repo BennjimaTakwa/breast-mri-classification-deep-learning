@@ -7,9 +7,24 @@ def test_parse_valid_filename():
     assert parse_filename("ACR3_12_W7_36.jpg") == {
         "acr": 3,
         "patient_id": 12,
+        "breast_id": "ACR3_12",
         "phase": 7,
         "image_index": 36,
     }
+
+
+def test_side_letter_separates_breasts_but_not_patients():
+    right = parse_filename("ACR3_10d_W0_1.jpg")
+    left = parse_filename("ACR3_10g_W0_1.jpg")
+    assert right["patient_id"] == left["patient_id"] == 10
+    assert right["breast_id"] != left["breast_id"]
+
+
+def test_patient_72_is_merged_with_patient_7():
+    first = parse_filename("ACR3_7_W0_1.jpg")
+    second = parse_filename("ACR3_72_W0_1.jpg")
+    assert first["patient_id"] == second["patient_id"]
+    assert first["breast_id"] != second["breast_id"]
 
 
 def test_leading_zeros_give_the_same_patient():
@@ -20,7 +35,7 @@ def test_leading_zeros_give_the_same_patient():
 
 @pytest.mark.parametrize(
     "name",
-    ["ACR1_12_W0_1.jpg", "ACR3_12_W8_1.jpg", "ACR3_W0_1.jpg", "ACR3_12_W0_1.txt", "scan.jpg"],
+    ["ACR1_12_W0_1.jpg", "ACR3_12_W8_1.jpg", "ACR3_W0_1.jpg", "ACR3_12x_W0_1.jpg", "ACR3_12_W0_1.txt", "scan.jpg"],
 )
 def test_other_names_are_rejected(name):
     assert parse_filename(name) is None

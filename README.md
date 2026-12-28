@@ -43,12 +43,13 @@ They are stored in a separate folder outside the project.
 
 Each image shows one breast. Its filename follows this format:
 
-`ACR{category}_{patient}_W{phase}_{image}.jpg`
+`ACR{category}_{patient}{side}_W{phase}_{image}.jpg`
 
 | Part | Meaning |
 |---|---|
 | `category` | ACR category of the breast, from 2 to 5 |
 | `patient` | Anonymized patient identifier |
+| `side` | `d` (right) or `g` (left), only when both breasts have the same category |
 | `phase` | Phase of the dynamic acquisition, from 0 to 7 |
 | `image` | Image index after preprocessing |
 
