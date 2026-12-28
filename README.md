@@ -40,3 +40,23 @@ python -m pytest
 
 The MRI images are not included in this repository and must not be added to it.
 They are stored in a separate folder outside the project.
+
+Each image shows one breast. Its filename follows this format:
+
+`ACR{category}_{patient}_W{phase}_{image}.jpg`
+
+| Part | Meaning |
+|---|---|
+| `category` | ACR category of the breast, from 2 to 5 |
+| `patient` | Anonymized patient identifier |
+| `phase` | Phase of the dynamic acquisition, from 0 to 7 |
+| `image` | Image index after preprocessing |
+
+The category describes the whole breast, so the lesion is not visible on every image.
+The same patient can appear in several categories, so the data is split by patient.
+
+List the images and count them by category:
+
+```powershell
+python -m src.data.index D:/breast-mri-data
+```
