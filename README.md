@@ -7,7 +7,7 @@ Semester project: classify breast MRI images into four ACR categories
 
 ## Plan
 
-- [ ] Project setup
+- [x] Project setup
 - [ ] Dataset exploration
 - [ ] Preprocessing and patient-level split
 - [ ] CNN trained from scratch
