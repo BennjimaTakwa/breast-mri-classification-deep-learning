@@ -61,3 +61,10 @@ List the images and count them by category:
 ```powershell
 python -m src.data.index D:/breast-mri-data
 ```
+
+The exploration is in `notebooks/01_exploration.ipynb`. It only contains counts and charts.
+To look at example images, save a figure in `outputs/`, which Git ignores:
+
+```powershell
+python -m src.data.samples D:/breast-mri-data
+```
