@@ -19,7 +19,7 @@ from src.data.dataset import make_datasets, make_loaders
 from src.data.index import build_index
 from src.data.split import load_folds, split_index
 from src.evaluation.metrics import average_per_breast, compute_metrics
-from src.models.cnn import SmallCNN
+from src.models.build import build_model, build_optimizer
 from src.utils.seed import set_seed
 
 
@@ -58,11 +58,9 @@ def train(config: dict, data_dir: str, round_number: int) -> dict:
     datasets = make_datasets(sets, data_dir)
     loaders = make_loaders(datasets, config["batch_size"], config["seed"])
 
-    model = SmallCNN(dropout=config["dropout"]).to(device)
+    model = build_model(config).to(device)
     loss_function = nn.CrossEntropyLoss()
-    optimizer = torch.optim.Adam(
-        model.parameters(), lr=config["learning_rate"], weight_decay=config["weight_decay"]
-    )
+    optimizer = build_optimizer(model, config)
 
     model_file = Path("outputs") / config["name"] / f"round_{round_number}.pt"
     model_file.parent.mkdir(parents=True, exist_ok=True)
@@ -120,6 +118,7 @@ def train(config: dict, data_dir: str, round_number: int) -> dict:
         "round": round_number,
         "config": config,
         "parameters": sum(p.numel() for p in model.parameters()),
+        "trained_parameters": sum(p.numel() for p in model.parameters() if p.requires_grad),
         "seconds": round(time.time() - start),
         "best_epoch": best["epoch"],
         "validation": {"per_image": best["per_image"], "per_breast": best["per_breast"]},
