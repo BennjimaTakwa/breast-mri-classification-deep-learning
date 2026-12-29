@@ -1,0 +1,34 @@
+{
+  "per_image": {
+    "count": 12494,
+    "mistakes": 9342,
+    "mistakes_with_next_category": 5286,
+    "suspicious": 4711,
+    "suspicious_found": 1769,
+    "not_suspicious": 7783,
+    "false_alarms": 2707,
+    "mean_score_when_correct": 0.4874516078061549,
+    "mean_score_when_wrong": 0.48498169478026126
+  },
+  "per_breast": {
+    "count": 63,
+    "mistakes": 44,
+    "mistakes_with_next_category": 29,
+    "suspicious": 21,
+    "suspicious_found": 6,
+    "not_suspicious": 42,
+    "false_alarms": 8,
+    "mean_score_when_correct": 0.4022634213827809,
+    "mean_score_when_wrong": 0.4279740051558176
+  },
+  "accuracy_by_phase": {
+    "W0": 0.26737967914438504,
+    "W1": 0.256198347107438,
+    "W2": 0.25349428208386277,
+    "W3": 0.2655518394648829,
+    "W4": 0.25130548302872063,
+    "W5": 0.24673710379117464,
+    "W6": 0.24144368388301182,
+    "W7": 0.23818407960199006
+  }
+}
