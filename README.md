@@ -31,7 +31,7 @@ models is significantly better than chance.** The final model must not be used t
 
 Read more:
 
-- [Technical report](docs/report.md)
+- [Technical report](docs/report.md), also as a [PDF](docs/report.pdf)
 - [Comparison of the three approaches](notebooks/03_comparison.ipynb)
 - [Literature review](docs/literature_review.md)
 

@@ -197,6 +197,7 @@ than the variation between rounds, so it is not proven to be better.
 | Fine-tuning | 0.693 | 0.273 | 0.420 |
 
 Average at the epoch that was kept. The training score is measured on augmented images, while the model is learning.
+In the charts, the dashed line shows the epoch that was kept.
 
 CNN from scratch:
 
@@ -289,7 +290,7 @@ useful information. Correct and wrong answers look almost the same.
 
 **Limits.** The heatmap has only 7 × 7 cells before it is enlarged, so it is not precise. It shows where the model
 looked, not where a lesion is. No lesion position is available in the dataset, so this could not be checked. Because the
-model is not better than chance, its heatmaps must not be given a medical meaning.
+model is not significantly better than chance, its heatmaps must not be given a medical meaning.
 
 ## 6. Demo application
 
@@ -342,7 +343,7 @@ final test would need new patients.
 ## 8. Conclusion
 
 The project covers the whole process: exploration, split by patient, three models, final test, explanations and
-demo application. The final model does not classify the breasts of new patients better than chance. The most useful
+demo application. On new patients, the final model is not significantly better than chance. The most useful
 lesson is about method: thousands of images do not replace patients, and only a test on unseen patients shows it.
 
 ## 9. Reproducing the results
