@@ -1,7 +1,9 @@
 import numpy as np
 import pandas as pd
 
-from src.evaluation.errors import describe_mistakes, load_predictions, study_errors
+from src.evaluation.errors import (
+    compare_with_chance, describe_mistakes, load_predictions, study_errors,
+)
 from src.evaluation.metrics import LABELS
 
 
@@ -37,3 +39,25 @@ def test_saved_predictions_are_read_back(tmp_path):
     table = make_table()
     table.to_json(tmp_path / "model" / "test_predictions.json", orient="records")
     pd.testing.assert_frame_equal(load_predictions("model", tmp_path), table)
+
+
+def make_breasts(answer_of):
+    """40 breasts with three images each."""
+    rows = [
+        [f"b{breast}", breast % 4, *np.eye(4)[answer_of(breast)]]
+        for breast in range(40)
+        for _ in range(3)
+    ]
+    return pd.DataFrame(rows, columns=["breast_id", "label", *LABELS])
+
+
+def test_a_good_model_is_better_than_chance():
+    for result in compare_with_chance(make_breasts(lambda breast: breast % 4), repeats=500).values():
+        assert result["macro_f1"] == 1
+        assert result["chance_macro_f1"] < 0.35
+        assert result["p_value"] < 0.01
+
+
+def test_answers_without_link_to_the_category_are_not_better_than_chance():
+    for result in compare_with_chance(make_breasts(lambda breast: breast // 10), repeats=500).values():
+        assert result["p_value"] > 0.2

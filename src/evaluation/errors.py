@@ -42,6 +42,40 @@ def describe_mistakes(labels: np.ndarray, probabilities: np.ndarray) -> dict:
     }
 
 
+def compare_with_chance(table: pd.DataFrame, repeats: int = 5000, seed: int = 42) -> dict:
+    """Is the macro-F1 higher than what luck alone would give?
+
+    The categories are shuffled between the breasts many times, while the answers of the
+    model stay the same. The p-value is the share of shuffles that score at least as well.
+    """
+    table = table.assign(answer=table[LABELS].to_numpy().argmax(axis=1))
+    breasts = table.groupby("breast_id")
+    labels = breasts["label"].first().to_numpy()
+    # For each breast, how many images received each answer
+    images = pd.crosstab(table["breast_id"], table["answer"]).reindex(columns=LABELS, fill_value=0)
+    averages = breasts[LABELS].mean().to_numpy().argmax(axis=1)
+    answers = {"per_image": images.to_numpy(), "per_breast": np.eye(len(LABELS))[averages]}
+
+    def macro_f1(labels: np.ndarray, counts: np.ndarray) -> float:
+        matrix = np.eye(len(LABELS))[labels].T @ counts
+        total = matrix.sum(axis=0) + matrix.sum(axis=1)
+        return float((2 * np.diag(matrix) / np.maximum(total, 1)).mean())
+
+    rng = np.random.default_rng(seed)
+    shuffles = [rng.permutation(labels) for _ in range(repeats)]
+    result = {}
+    for level, counts in answers.items():
+        score = macro_f1(labels, counts)
+        chance = np.array([macro_f1(shuffled, counts) for shuffled in shuffles])
+        at_least_as_good = int((chance >= score - 1e-12).sum())
+        result[level] = {
+            "macro_f1": score,
+            "chance_macro_f1": float(chance.mean()),
+            "p_value": (at_least_as_good + 1) / (repeats + 1),
+        }
+    return result
+
+
 def study_errors(table: pd.DataFrame) -> dict:
     labels, probabilities = table["label"].to_numpy(), table[LABELS].to_numpy()
     correct = pd.Series(probabilities.argmax(axis=1) == labels)
@@ -50,6 +84,7 @@ def study_errors(table: pd.DataFrame) -> dict:
         "per_image": describe_mistakes(labels, probabilities),
         "per_breast": describe_mistakes(*average_per_breast(table, labels, probabilities)),
         "accuracy_by_phase": {f"W{phase}": float(value) for phase, value in by_phase.items()},
+        "compared_with_chance": compare_with_chance(table),
     }
 
 

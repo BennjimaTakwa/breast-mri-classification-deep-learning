@@ -1,0 +1,7 @@
+{
+  "images": 630,
+  "background_share_of_heatmap": 0.3337004659904374,
+  "background_share_of_image": 0.6333277972647392,
+  "heatmap_when_correct": 0.3129354428696005,
+  "heatmap_when_wrong": 0.3426671805198897
+}
