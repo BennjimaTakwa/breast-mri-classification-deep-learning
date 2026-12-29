@@ -1,0 +1,13 @@
+{
+  "name": "fine_tuning",
+  "max_epochs": 30,
+  "patience": 8,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "dropout": 0.3,
+  "seed": 42,
+  "backbone": "efficientnet_b0",
+  "fine_tune": true,
+  "fine_tune_learning_rate": 0.0001
+}
