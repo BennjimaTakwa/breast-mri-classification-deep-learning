@@ -1,7 +1,9 @@
+import numpy as np
 import pytest
 import torch
 from torch import nn
 
+from src.explainability.examples import background_share
 from src.explainability.gradcam import grad_cam
 from src.models.cnn import SmallCNN
 from src.models.transfer import BACKBONES, TransferModel
@@ -37,3 +39,11 @@ def test_heatmap_finds_the_bright_square():
     heatmap, probabilities = grad_cam(model, images[1])
     assert probabilities.argmax() == 1
     assert heatmap[32:].sum() > heatmap[:32].sum()  # the bright square is in the lower half
+
+
+def test_background_share():
+    pixels = np.zeros((4, 4))
+    pixels[:, 2:] = 200  # the right half is the breast
+    heatmap = np.zeros((4, 4))
+    heatmap[0] = [1, 0, 1, 2]
+    assert background_share(pixels, heatmap) == (0.25, 0.5)
