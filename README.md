@@ -14,12 +14,26 @@ Semester project: classify breast MRI images into four ACR categories
 - [x] CNN trained from scratch
 - [x] Transfer learning
 - [x] Optimization experiment
-- [ ] Final evaluation and comparison
-- [ ] Grad-CAM
-- [ ] Demo application
-- [ ] Report
+- [x] Final evaluation and comparison
+- [x] Grad-CAM
+- [x] Demo application
+- [x] Report
 
-The scientific context is described in the [literature review](docs/literature_review.md).
+## Main result
+
+The dataset has 12,494 images but only 35 patients. **On patients they have never seen, none of the three
+models is significantly better than chance.** The final model must not be used to classify a breast MRI.
+
+| Final model (transfer learning), test patients | Macro-F1 | 95% interval | Chance |
+|---|---|---|---|
+| Per image | 0.261 | 0.203 to 0.315 | 0.249 |
+| Per breast | 0.281 | 0.177 to 0.388 | 0.234 |
+
+Read more:
+
+- [Technical report](docs/report.md)
+- [Comparison of the three approaches](notebooks/03_comparison.ipynb)
+- [Literature review](docs/literature_review.md)
 
 ## Setup
 
@@ -100,6 +114,12 @@ Train the CNN on one round, from 1 to 5:
 python -m src.training.train configs/cnn.json D:/breast-mri-data --round 1
 ```
 
+Train all the rounds of the three approaches (about five hours on an RTX 2050):
+
+```powershell
+python -m src.training.run_all D:/breast-mri-data
+```
+
 The settings are in `configs/`, the scores are saved in `results/` and the trained models in
 `outputs/`, which Git ignores. Only the training and validation patients are used at this stage.
 
@@ -123,11 +143,24 @@ These rules were written before looking at any test result.
 | **Transfer learning** | **0.314 ± 0.075** | **0.321 ± 0.180** |
 | Fine-tuning | 0.273 ± 0.039 | 0.274 ± 0.067 |
 
+## Explanations and report charts
+
+These commands use the predictions saved by the final test:
+
+```powershell
+python -m src.evaluation.errors transfer
+python -m src.explainability.examples transfer D:/breast-mri-data
+python -m src.evaluation.figures
+```
+
+The Grad-CAM figure contains medical images, so it is saved in `outputs/`. A heatmap shows where the model
+looked. It does not show the position of a lesion.
+
 ## Demo application
 
 ```powershell
 streamlit run app/streamlit_app.py
 ```
 
-The application shows the predicted category, the score of each category and a Grad-CAM heatmap.
+The application needs the trained model in `outputs/`, so train it first. It shows the predicted category, the score of each category and a Grad-CAM heatmap.
 It uses the trained model chosen in `configs/app.json` and only runs on the local computer.
