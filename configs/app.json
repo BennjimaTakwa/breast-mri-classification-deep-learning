@@ -1,4 +1,4 @@
 {
-  "model": "cnn",
+  "model": "transfer",
   "round": 1
 }

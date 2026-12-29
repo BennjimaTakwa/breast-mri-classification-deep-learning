@@ -11,9 +11,9 @@ Semester project: classify breast MRI images into four ACR categories
 - [x] Dataset exploration
 - [x] Patient-level split
 - [x] Preprocessing
-- [ ] CNN trained from scratch
-- [ ] Transfer learning
-- [ ] Optimization experiment
+- [x] CNN trained from scratch
+- [x] Transfer learning
+- [x] Optimization experiment
 - [ ] Final evaluation and comparison
 - [ ] Grad-CAM
 - [ ] Demo application
@@ -114,6 +114,14 @@ These rules were written before looking at any test result.
    `python -m src.evaluation.evaluate cnn D:/breast-mri-data`.
 4. Results are given per image and per breast, with a 95% interval obtained by drawing the
    patients again.
+
+**Final model: transfer learning**, chosen with rule 2 before the test.
+
+| Approach | Validation macro-F1 per image | Per breast |
+|---|---|---|
+| CNN from scratch | 0.293 ± 0.060 | 0.278 ± 0.071 |
+| **Transfer learning** | **0.314 ± 0.075** | **0.321 ± 0.180** |
+| Fine-tuning | 0.273 ± 0.039 | 0.274 ± 0.067 |
 
 ## Demo application
 
