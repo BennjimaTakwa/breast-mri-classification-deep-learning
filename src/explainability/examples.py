@@ -17,6 +17,7 @@ import torch
 from PIL import Image
 
 from src.data.preprocessing import prepare_image
+from src.evaluation.errors import load_predictions
 from src.evaluation.evaluate import load_model
 from src.evaluation.metrics import LABELS, NAMES
 from src.explainability.gradcam import grad_cam
@@ -47,8 +48,7 @@ def main() -> None:
 
     name, data_dir = sys.argv[1], Path(sys.argv[2])
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    table = pd.read_json(f"outputs/{name}/test_predictions.json")
-    table.columns = [int(column) if str(column).isdigit() else column for column in table.columns]
+    table = load_predictions(name)
     table["prediction"] = table[LABELS].to_numpy().argmax(axis=1)
     table["correct"] = table["prediction"] == table["label"]
     models = {number: load_model(f"outputs/{name}/round_{number}.pt", device) for number in range(1, 6)}

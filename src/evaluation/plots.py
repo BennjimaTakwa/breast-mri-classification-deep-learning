@@ -69,3 +69,22 @@ def plot_curves_of_all_rounds(results: list[dict]) -> plt.Figure:
     figure.legend(handles, labels, loc="upper center", ncols=2, frameon=False)
     figure.tight_layout(rect=(0, 0, 1, 0.92))
     return figure
+
+
+def plot_scores_of_approaches(scores: dict[str, list[float]], reference: float) -> plt.Figure:
+    """One point per round and a thick mark for the average, for each approach."""
+    figure, axis = plt.subplots(figsize=(7, 0.8 * len(scores) + 1.2))
+    for row, values in enumerate(scores.values()):
+        axis.plot(values, [row] * len(values), "o", color=BLUE, alpha=0.55, markersize=9)
+        axis.plot([np.mean(values)] * 2, [row - 0.28, row + 0.28], color="#191919", linewidth=3)
+        axis.annotate(f"{np.mean(values):.3f}", (np.mean(values), row - 0.32), ha="center")
+    axis.axvline(reference, color=GRAY, linewidth=1.5, linestyle=(0, (6, 4)))
+    axis.annotate("always ACR3", (reference, len(scores) - 0.55), xytext=(5, 0),
+                  textcoords="offset points", color=GRAY)
+    axis.set_yticks(range(len(scores)), scores)
+    axis.set_ylim(len(scores) - 0.4, -0.7)
+    axis.set_xlim(0, max(0.6, *(max(values) + 0.05 for values in scores.values())))
+    axis.set_xlabel("Validation macro-F1 (points: the five rounds, mark: average)")
+    axis.grid(False, axis="y")
+    figure.tight_layout()
+    return figure
